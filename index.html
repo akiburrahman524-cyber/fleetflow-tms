@@ -110,6 +110,12 @@ tr:hover td{background:#ffffff06}
   .g2,.g3,.g4{grid-template-columns:1fr}
 }
 
+/* FleetFlow: login fields are 14px (iOS zoom) and the login screen has no h1.
+   Append to the end of the main stylesheet; add the h1 note to the login markup. */
+#a-email, #a-pass { font-size: 16px; min-height: 44px; }
+.btn { min-height: 44px; }
+/* FleetFlow: the login heading is now a real h1; keep its original look. */
+.auth-card h1.brand{margin:0;font-size:20px;font-weight:800;line-height:1.2}
 </style>
 </head>
 <body>
@@ -636,7 +642,7 @@ async function vSettings() {
 async function vLogin(needsSetup) {
   $('#app').innerHTML = `
   <div class="auth-wrap"><div class="auth-card">
-    <div class="brand"><span class="dot"></span>FleetFlow</div>
+    <h1 class="brand"><span class="dot"></span>FleetFlow</h1>
     <div class="tag">${needsSetup ? 'Create your owner account to start' : 'Transport management for small fleets'}</div>
     ${needsSetup ? `<label>Company name</label><input id="a-company" placeholder="Your transport company">
       <label>Your name</label><input id="a-name" placeholder="Full name">` : ''}
