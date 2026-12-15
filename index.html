@@ -18,7 +18,16 @@
 html,body{height:100%}
 body{background:radial-gradient(1200px 700px at 80% -10%,#14233f 0%,var(--bg) 55%);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:14px}
 h1,h2,h3,.brand,.kpi-num,.btn{font-family:Sora,Inter,sans-serif}
-.boot{padding:60px;text-align:center;color:var(--dim)}
+.boot{padding:32px 20px;text-align:center;color:var(--dim);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.boot-brand{display:flex;align-items:center;gap:9px;font-family:Sora,Inter,sans-serif;font-weight:800;font-size:20px;color:var(--txt)}
+.boot-brand .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--acc),#e16a10);transform:rotate(45deg);box-shadow:0 0 14px #f5a52488}
+.boot-card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,var(--card2) 25%,var(--line) 37%,var(--card2) 63%);background-size:400% 100%;animation:skpulse 1.4s ease-in-out infinite}
+.sk-line{height:12px}.sk-field{height:44px}.sk-btn{height:44px;border-radius:10px}
+@keyframes skpulse{0%{background-position:100% 0}100%{background-position:0 0}}
+.boot-msg{font-size:16px;line-height:1.5;color:var(--dim);max-width:340px}
+.boot-msg b{color:var(--txt)}
+@media (prefers-reduced-motion: reduce){.sk{animation:none;background:var(--card2)}}
 a{color:var(--acc2);text-decoration:none}
 button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 11px;width:100%}
@@ -119,7 +128,23 @@ tr:hover td{background:#ffffff06}
 </style>
 </head>
 <body>
-<div id="app"><div class="boot">Loading FleetFlow...</div></div>
+<div id="app"><div class="boot">
+  <div class="boot-brand"><span class="dot"></span>FleetFlow</div>
+  <div class="boot-card" aria-hidden="true">
+    <span class="sk sk-line" style="width:46%"></span>
+    <span class="sk sk-field"></span>
+    <span class="sk sk-line" style="width:32%"></span>
+    <span class="sk sk-field"></span>
+    <span class="sk sk-btn"></span>
+  </div>
+  <div class="boot-msg" id="bootmsg" role="status" aria-live="polite">Starting FleetFlow…</div>
+</div></div>
+<script>
+setTimeout(function () {
+  var m = document.getElementById('bootmsg');
+  if (m) m.innerHTML = '<b>Still waking up.</b> The free server sleeps when nobody is using it. This usually takes 30 to 60 seconds, and the page carries on by itself when it is ready. There is no need to reload.';
+}, 8000);
+</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
